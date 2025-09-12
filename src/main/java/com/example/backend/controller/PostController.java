@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.backend.dto.DetailedPostDto;
 import com.example.backend.dto.PostDto;
 import com.example.backend.request.PostRequest;
 import com.example.backend.service.PostService;
@@ -42,7 +43,7 @@ public class PostController
     
 
     @GetMapping("{id}")
-    public ResponseEntity<PostDto> getPost(@PathVariable Integer id)
+    public ResponseEntity<DetailedPostDto> getPost(@PathVariable Integer id)
     {
         return ResponseEntity.ok(postService.getPost(id));
     }

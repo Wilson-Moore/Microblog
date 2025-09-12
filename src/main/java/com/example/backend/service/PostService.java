@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.example.backend.dto.DetailedPostDto;
 import com.example.backend.dto.PostDto;
 import com.example.backend.mapper.PostMapper;
 import com.example.backend.model.Post;
@@ -33,10 +34,10 @@ public class PostService
         return PostMapper.toDto(postRepository.save(post));
     }
 
-    public PostDto getPost(Integer id)
+    public DetailedPostDto getPost(Integer id)
     {
         Post post=postRepository.findById(id).orElseThrow(()->new IllegalStateException("Post not Found"));
-        return PostMapper.toDto(post);
+        return PostMapper.toDetailedPostDto(post);
     }
 
     public List<PostDto> getPostsByUser(Integer id)
@@ -48,6 +49,10 @@ public class PostService
     {
         Post post=postRepository.findById(id).orElseThrow(()->new IllegalStateException("Post not Found"));
         User user=userRepository.findById(request.userId()).orElseThrow(()->new IllegalStateException("User not Found"));
+        if (!post.getUser().getId().equals(user.getId())) 
+        {
+            throw new IllegalStateException("User did make this post");
+        }
         post.setContent(request.content());
         post.setUser(user);
         return PostMapper.toDto(postRepository.save(post));
