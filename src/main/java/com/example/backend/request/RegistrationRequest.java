@@ -5,10 +5,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
 
 public record RegistrationRequest(
-    @NotBlank @JsonProperty("first_name") String firstName,
-    @NotBlank @JsonProperty("last_name") String lastName,
+    @NotBlank String username,
     @NotBlank String email,
-    @NotBlank String password
+    @NotBlank String password,
+    @NotBlank @JsonProperty("password_check") String passwordCheck
 ) {
     
 }
